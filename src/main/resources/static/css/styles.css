@@ -1,0 +1,39 @@
+:root {
+    --bg:#FADADD;
+    --card:#FFFFFF;
+    --accent:#F28CAB;
+    --text:#333333;
+    --muted:#999999;
+    --radius:16px;
+    --shadow:rgba(0,0,0,0.08);
+    --transition:all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin:0; padding:0;
+    background-color: var(--bg);
+}
+
+.topbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 30px;
+}
+
+.btn {padding:10px 20px; border-radius:var(--radius); border:none; cursor:pointer; font-weight:600; transition:var(--transition);}
+.btn-primary {background:var(--accent); color:#fff;}
+.btn-primary:hover {transform:scale(1.05); box-shadow:0 8px 20px var(--shadow);}
+.btn-danger {background:#FFB6C1; color:#fff;}
+.btn-ghost {background:transparent; border:1px solid #ccc; color:#333;}
+
+.grid {display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:20px; padding:20px;}
+.card {background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:0 4px 15px var(--shadow); transition:var(--transition); opacity:0; transform:translateY(20px); animation:fadeIn 0.5s forwards;}
+.card:hover {transform:translateY(-5px); box-shadow:0 10px 25px var(--shadow);}
+@keyframes fadeIn {to{opacity:1; transform:translateY(0);}}
+
+.form-card {background:var(--card); padding:25px; border-radius:var(--radius); box-shadow:0 4px 15px var(--shadow); max-width:500px; margin:40px auto;}
+.input, .textarea {width:100%; padding:12px; margin-top:8px; border-radius:var(--radius); border:1px solid #eee; transition:var(--transition);}
+.input:focus, .textarea:focus {border-color:var(--accent); box-shadow:0 0 8px var(--accent);}
+.field {margin-bottom:14px;}
+.label-text {display:block; font-size:13px; color:var(--muted);}
+.form-actions {display:flex; gap:12px; justify-content:flex-end;}
